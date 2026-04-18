@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal de Reportagem - Oscar</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f4f4f4;
+}
+
+header {
+    background: #1e3a8a;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+
+nav {
+    background: #2563eb;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    padding: 10px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    background: #1e40af;
+    padding: 8px 12px;
+    border-radius: 5px;
+}
+
+nav a:hover {
+    background: #1d4ed8;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+}
+
+.quiz {
+    margin-top: 30px;
+    padding: 15px;
+    background: #e0f2fe;
+    border-radius: 8px;
+}
+
+.fontes {
+    margin-top: 30px;
+    padding: 15px;
+    background: #f9f9f9;
+    border-radius: 8px;
+}
+
+button {
+    padding: 10px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+.result {
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+a.link {
+    color: #1d4ed8;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+a.link:hover {
+    text-decoration: underline;
+}
+
+footer {
+    margin-top: 30px;
+    background: #1e3a8a;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Espectro News</h1>
+</header>
+
+<nav>
+    <a href="#">🏠 Início</a>
+    <a href="reportagem1.html">🌍 Reportagem 1</a>
+    <a href="reportagem2.html">📊 Reportagem 2</a>
+    <a href="reportagem3.html">📚 Reportagem 3</a>
+    <a href="reportagem4.html">📰 Reportagem 4</a>
+</nav>
+
+<div class="container">
+
+<h1>O Oscar: mais do que um prêmio, um instrumento de influência cultural</h1>
+
+<p>
+Criado em 1929, o 
+<a class="link" href="https://www.oscars.org" target="_blank">Oscar</a> 
+se consolidou como a principal premiação da indústria cinematográfica mundial. Organizado pela 
+<a class="link" href="https://www.oscars.org/about-academy" target="_blank">Academia de Artes e Ciências Cinematográficas</a>, 
+o evento ultrapassa o reconhecimento artístico e assume papel estratégico na cultura global.
+</p>
+
+<p>
+Filmes premiados tendem a alcançar maior distribuição internacional, ampliando receitas e influência. Além disso, o Oscar ajuda a definir tendências — tanto estéticas quanto temáticas — no cinema.
+</p>
+
+<p>
+Nos últimos anos, a premiação também se tornou palco de debates sociais. Questões como diversidade racial, igualdade de gênero e representatividade passaram a ocupar espaço central, pressionando a indústria a se adaptar.
+</p>
+
+<p>
+A criação de novos critérios de elegibilidade para melhor filme, incluindo exigências de diversidade, reflete essa transformação. Para críticos, o Oscar funciona como um termômetro cultural: indica não apenas o que é considerado “melhor”, mas também o que a sociedade valoriza em determinado momento histórico. 
+</p>
+
+<div class="quiz">
+<h2>Quiz Interativo</h2>
+
+<p>1. Em que ano o Oscar foi criado?</p>
+<input type="radio" name="q1" value="a"> 1929<br>
+<input type="radio" name="q1" value="b"> 1950<br>
+<input type="radio" name="q1" value="c"> 2000<br>
+
+<p>2. Quem organiza o Oscar?</p>
+<input type="radio" name="q2" value="a"> ONU<br>
+<input type="radio" name="q2" value="b"> Academia de Artes e Ciências Cinematográficas<br>
+<input type="radio" name="q2" value="c"> Netflix<br>
+
+<p>3. O Oscar influencia principalmente o quê?</p>
+<input type="radio" name="q3" value="a"> Esportes<br>
+<input type="radio" name="q3" value="b"> Cinema e cultura<br>
+<input type="radio" name="q3" value="c"> Agricultura<br>
+
+<p>4. O que os novos critérios de elegibilidade buscam promover?</p>
+<input type="radio" name="q4" value="a"> Mais efeitos especiais<br>
+<input type="radio" name="q4" value="b"> Diversidade<br>
+<input type="radio" name="q4" value="c"> Filmes mais longos<br>
+
+<br>
+<button onclick="verificarQuiz()">Ver resultado</button>
+
+<div class="result" id="resultado"></div>
+</div>
+
+<div class="fontes">
+<h2>Fontes</h2>
+<ul>
+<li><a href="https://www.oscars.org" target="_blank">Oscar</a></li>
+<li><a href="https://www.oscars.org/about-academy" target="_blank">Academia de Artes e Ciências Cinematográficas</a></li>
+</ul>
+</div>
+
+</div>
+
+<footer>
+<p>Projeto de site de reportagem</p>
+</footer>
+
+<script>
+function verificarQuiz() {
+    let pontos = 0;
+
+    if (document.querySelector('input[name="q1"]:checked')?.value === "a") pontos++;
+    if (document.querySelector('input[name="q2"]:checked')?.value === "b") pontos++;
+    if (document.querySelector('input[name="q3"]:checked')?.value === "b") pontos++;
+    if (document.querySelector('input[name="q4"]:checked')?.value === "b") pontos++;
+
+    let resultado = document.getElementById("resultado");
+
+    resultado.innerHTML = "Você acertou " + pontos + " de 4 perguntas.";
+
+    if (pontos === 4) {
+        resultado.innerHTML += " Excelente!";
+    } else if (pontos >= 3) {
+        resultado.innerHTML += " Muito bom!";
+    } else {
+        resultado.innerHTML += " Tente novamente.";
+    }
+}
+</script>
+
+</body>
+</html>

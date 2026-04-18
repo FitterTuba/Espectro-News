@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Reportagem - Educação no Brasil</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f4f4f4;
+}
+
+header {
+    background: #1e3a8a;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+
+nav {
+    background: #2563eb;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    padding: 10px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    background: #1e40af;
+    padding: 8px 12px;
+    border-radius: 5px;
+}
+
+nav a:hover {
+    background: #1d4ed8;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+}
+
+.keyword {
+    color: #1d4ed8;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.keyword:hover {
+    text-decoration: underline;
+}
+
+.quiz {
+    margin-top: 30px;
+    padding: 15px;
+    background: #e0f2fe;
+    border-radius: 8px;
+}
+
+button {
+    padding: 10px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+footer {
+    margin-top: 30px;
+    background: #1e3a8a;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+</style>
+
+<script>
+function corrigirQuiz() {
+    let pontos = 0;
+
+    let q1 = document.querySelector('input[name="q1"]:checked');
+    let q2 = document.querySelector('input[name="q2"]:checked');
+    let q3 = document.querySelector('input[name="q3"]:checked');
+    let q4 = document.querySelector('input[name="q4"]:checked');
+
+    if (q1 && q1.value === "certo") pontos++;
+    if (q2 && q2.value === "certo") pontos++;
+    if (q3 && q3.value === "certo") pontos++;
+    if (q4 && q4.value === "certo") pontos++;
+
+    let resultado = document.getElementById("resultado");
+
+    if (!q1 || !q2 || !q3 || !q4) {
+        resultado.innerHTML = "Responda todas as perguntas!";
+        return;
+    }
+
+    resultado.innerHTML = "Você acertou " + pontos + " de 4 perguntas.";
+}
+</script>
+
+</head>
+
+<body>
+
+<header>
+<h1>Espectro News</h1>
+</header>
+
+<nav>
+<a href="#">🏠 Início</a>
+    <a href="reportagem1.html">🌍 Reportagem 1</a>
+    <a href="reportagem2.html">📊 Reportagem 2</a>
+    <a href="reportagem3.html">📚 Reportagem 3</a>
+    <a href="reportagem4.html">📰 Reportagem 4</a>
+</nav>
+
+<div class="container">
+
+<h2>Educação no Brasil: avanços quantitativos, desafios qualitativos</h2>
+
+<p>
+</p>
+
+<p>
+Nas últimas décadas, o Brasil conseguiu ampliar significativamente o acesso à educação básica. Dados do 
+<a class="keyword" href="https://www.gov.br/inep" target="_blank">INEP</a> 
+indicam que o ensino fundamental está praticamente universalizado, resultado de políticas públicas de expansão e financiamento.
+</p>
+
+<p>
+No ensino superior, programas como o 
+<a class="keyword" href="https://www.gov.br/mec/pt-br/assuntos/educacao-superior/prouni" target="_blank">ProUni</a> 
+e o sistema de cotas promoveram maior inclusão social, permitindo que estudantes de baixa renda e de escolas públicas ingressem em universidades.
+</p>
+
+<p>
+No entanto, os desafios permanecem profundos. Avaliações internacionais como o 
+<a class="keyword" href="https://www.oecd.org/pisa" target="_blank">PISA</a> 
+mostram que estudantes brasileiros têm desempenho abaixo da média em leitura, matemática e ciências.
+</p>
+
+<p>
+Especialistas apontam que o problema não está apenas no acesso, mas na qualidade do ensino. Entre os principais entraves estão:
+</p>
+
+<ul>
+<li>desigualdade entre regiões;</li>
+<li>infraestrutura precária em muitas escolas;</li>
+<li>formação e valorização insuficiente de professores;</li>
+<li>altas taxas de evasão no ensino médio.</li>
+</ul>
+
+<p>
+Além disso, há críticas ao modelo educacional considerado pouco conectado às demandas contemporâneas, como pensamento crítico, tecnologia e mercado de trabalho.
+</p>
+
+<p>
+O contraste entre expansão e qualidade revela um dilema central: garantir não apenas que estudantes estejam na escola, mas que aprendam de forma efetiva.
+</p>
+
+<!-- QUIZ -->
+<div class="quiz">
+<h2>Quiz</h2>
+
+<p><strong>1. Qual é o principal desafio destacado na reportagem?</strong></p>
+<label><input type="radio" name="q1" value="errado"> Falta de acesso à educação</label><br>
+<label><input type="radio" name="q1" value="certo"> Qualidade do ensino</label><br>
+<label><input type="radio" name="q1" value="errado"> Falta de universidades</label><br>
+
+<p><strong>2. Qual avaliação internacional foi citada?</strong></p>
+<label><input type="radio" name="q2" value="certo"> PISA</label><br>
+<label><input type="radio" name="q2" value="errado"> ENEM</label><br>
+<label><input type="radio" name="q2" value="errado"> SAEB</label><br>
+
+<p><strong>3. Qual programa promove inclusão no ensino superior?</strong></p>
+<label><input type="radio" name="q3" value="certo"> ProUni</label><br>
+<label><input type="radio" name="q3" value="errado"> Bolsa Família</label><br>
+<label><input type="radio" name="q3" value="errado"> FIES Rural</label><br>
+
+<p><strong>4. Qual NÃO é um problema citado?</strong></p>
+<label><input type="radio" name="q4" value="errado"> Infraestrutura precária</label><br>
+<label><input type="radio" name="q4" value="errado"> Evasão escolar</label><br>
+<label><input type="radio" name="q4" value="certo"> Excesso de professores</label><br>
+
+<br>
+<button onclick="corrigirQuiz()">Ver resultado</button>
+
+<p id="resultado"></p>
+</div>
+
+<h2>Fontes</h2>
+
+<ul>
+<li><a href="https://www.gov.br/inep" target="_blank">INEP</a></li>
+<li><a href="https://www.oecd.org/pisa" target="_blank">PISA</a></li>
+<li><a href="https://www.oecd.org" target="_blank">OCDE</a></li>
+<li><a href="https://www.gov.br/mec/pt-br/assuntos/educacao-superior/prouni" target="_blank">ProUni</a></li>
+<li><a href="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12711.htm" target="_blank">Lei de Cotas</a></li>
+</ul>
+
+</div>
+
+<footer>
+<p>Projeto de site de reportagem</p>
+</footer>
+
+</body>
+</html>
